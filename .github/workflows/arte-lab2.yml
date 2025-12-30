@@ -23,3 +23,23 @@ jobs:
 
       - name: Check identity
         run: aws sts get-caller-identity
+  jobs:
+    read-dev:
+      runs-on: ubuntu-latest
+      steps:
+        - name: Checkout
+          uses: actions/checkout@v3
+  
+        - name: Configure AWS Credentials
+          uses: aws-actions/configure-aws-credentials@v1
+          with:
+            aws-region: <리전>
+            role-to-assume: arn:aws:iam::443370696679:role/sts-lab-2-target
+            role-session-name: OIDCSession
+  
+        - name: Check identity
+          run: aws sts get-caller-identity
+  
+        - name: List secrets
+          run: aws secretsmanager list-secrets
+
