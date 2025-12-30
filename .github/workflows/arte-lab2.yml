@@ -1,0 +1,25 @@
+name: "AWS Access"
+
+on:
+  workflow_dispatch:   # 수동 실행
+
+permissions:
+  id-token: write      # OIDC 토큰 발급에 필요
+  contents: read
+
+jobs:
+  read-dev:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v3
+
+      - name: Configure AWS Credentials
+        uses: aws-actions/configure-aws-credentials@v1
+        with:
+          aws-region: us-east-1        # 예: us-east-1 인 경우가 많음
+          role-to-assume: arn:aws:iam::443370696679:role/sts-lab-2-target
+          role-session-name: OIDCSession
+
+      - name: Check identity
+        run: aws sts get-caller-identity
