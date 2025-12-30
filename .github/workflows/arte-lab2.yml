@@ -26,3 +26,7 @@ jobs:
 
       - name: List secrets
         run: aws secretsmanager list-secrets
+      
+      - name: Get flag secret
+        run: aws secretsmanager get-secret-value --secret-id flag_sts_lab_2
+
