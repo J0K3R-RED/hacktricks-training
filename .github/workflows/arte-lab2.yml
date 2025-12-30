@@ -26,4 +26,3 @@ jobs:
 
       - name: List secrets
         run: aws secretsmanager list-secrets
-
